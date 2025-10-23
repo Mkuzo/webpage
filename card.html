@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Greeting Card</title>
+  <style>
+    /* ---- Base Page Styling ---- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+        align-items: center;
+    }
+
+    /* ---- Card Container ---- */
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      width: 90%;
+      max-width: 450px;
+      padding: 30px;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    /* ---- Card Title ---- */
+    h1 {
+      color: #ff1493;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+    img{
+      width: 30%;
+      height: 30%;
+      border-radius: 10px;
+    }
+    /* ---- Message ---- */
+    p {
+      color: #333;
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+
+    /* ---- Buttons ---- */
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #ff69b4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    button:hover {
+      background: #ff1493;
+    }
+
+    input {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 80%;
+      margin-top: 10px;
+    }
+
+    /* ---- Responsive Design ---- */
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.6em;
+      }
+      p {
+        font-size: 1em;
+      }
+      img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hope your Day is Good</h1>
+    <p id="message">I wish You all the best</p>
+    <img id="cardImage" src="https://th.bing.com/th/id/OIP.-GbvMd9cBBI5EVAQkZjhrAHaHa?w=174&h=180&c=7&r=0&o=7&cb=12&dpr=2.2&pid=1.7&rm=3" alt="Greeting Image">
+
+    <div class="controls">
+      <input type="text" id="newMessage" placeholder="Type your message...">
+      <button onclick="updateMessage()">Update Message</button>
+      <button onclick="changeTheme()">Change Theme</button>
+    </div>
+  </div>
+
+  <script>
+    // Array of theme gradients
+    const themes = [
+      'linear-gradient(135deg, #ffb6c1, #ff69b4)',
+      'linear-gradient(135deg, #89f7fe, #66a6ff)',
+      'linear-gradient(135deg, #f6d365, #fda085)',
+      'linear-gradient(135deg, #a1c4fd, #c2e9fb)',
+      'linear-gradient(135deg, #fbc2eb, #a6c1ee)'
+    ];
+
+    let currentTheme = 0;
+
+    // Function to update personalized message
+    function updateMessage() {
+      const newMsg = document.getElementById("newMessage").value.trim();
+      const message = document.getElementById("message");
+      if (newMsg) {
+        message.textContent = newMsg;
+        document.getElementById("newMessage").value = "";
+      } else {
+        alert("Please type a message first!");
+      }
+    }
+
+    // Function to change background theme
+    function changeTheme() {
+      currentTheme = (currentTheme + 1) % themes.length;
+      document.body.style.background = themes[currentTheme];
+    }
+  </script>
+
+</body>
+</html>
